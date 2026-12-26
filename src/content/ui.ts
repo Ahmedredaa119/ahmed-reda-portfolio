@@ -55,8 +55,8 @@ export const ui = {
   },
   workTitle: { en: "Selected work", ar: "أعمال مختارة" },
   workIntro: {
-    en: "Three projects, with the problem, the decisions and what came out of each.",
-    ar: "ثلاثة مشاريع، بالمشكلة والقرارات والنتيجة في كل منها.",
+    en: "Five projects, with the problem, the decisions and what came out of each.",
+    ar: "خمسة مشاريع، بالمشكلة والقرارات والنتيجة في كل منها.",
   },
   readCase: { en: "Read the case study", ar: "اقرأ دراسة الحالة" },
   practiceTitle: { en: "Practice builds", ar: "مشاريع التعلّم" },
