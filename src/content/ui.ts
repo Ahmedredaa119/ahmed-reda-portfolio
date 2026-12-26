@@ -1,4 +1,4 @@
-import type { CaseStatus, Certificate, PracticeType, Text } from "./types";
+import type { CaseStatus, PracticeType, Text } from "./types";
 
 /** Buttons, headings and other fixed interface text. */
 export const ui = {
@@ -77,6 +77,17 @@ export const ui = {
   openPdf: { en: "Open PDF", ar: "افتح ملف PDF" },
   enlarge: { en: "Enlarge", ar: "تكبير" },
   close: { en: "Close", ar: "إغلاق" },
+  swipe: { en: "Swipe", ar: "اسحب" },
+  previous: { en: "Previous", ar: "السابق" },
+  nextItem: { en: "Next", ar: "التالي" },
+  goTo: { en: "Go to item", ar: "انتقل إلى العنصر" },
+  of: { en: "of", ar: "من" },
+  seeMore: { en: "See more", ar: "عرض المزيد" },
+  readMore: { en: "Read more", ar: "اقرأ المزيد" },
+  allExperience: { en: "Show all experience", ar: "اعرض كل الخبرات" },
+  showLess: { en: "Show less", ar: "عرض أقل" },
+  moreProjects: { en: "See more projects", ar: "عرض مشاريع أخرى" },
+  fewerProjects: { en: "Show less projects", ar: "عرض مشاريع أقل" },
   githubTitle: { en: "GitHub activity", ar: "نشاطي على GitHub" },
   githubIntro: {
     en: "Pulled live from my GitHub profile and refreshed every few hours.",
@@ -93,9 +104,7 @@ export const ui = {
     less: { en: "Less", ar: "أقل" },
     more: { en: "More", ar: "أكثر" },
     languages: { en: "Languages across my repositories", ar: "اللغات في مستودعاتي" },
-    featured: { en: "Featured repositories", ar: "مستودعات مختارة" },
   },
-  updated: { en: "Updated", ar: "آخر تحديث" },
   contactTitle: { en: "Tell me what you're working on", ar: "أخبرني عن مشروعك" },
   form: {
     name: { en: "Your name", ar: "اسمك" },
@@ -113,7 +122,6 @@ export const ui = {
   copied: { en: "Copied", ar: "تم النسخ" },
   copyFailed: { en: "Couldn't copy. Select the address instead.", ar: "تعذّر النسخ. حدّد العنوان وانسخه يدويًا." },
   email: { en: "Email", ar: "البريد الإلكتروني" },
-  phone: { en: "Phone", ar: "الهاتف" },
   whatsapp: { en: "WhatsApp", ar: "واتساب" },
   languages: { en: "Languages", ar: "اللغات" },
   location: { en: "Location", ar: "المكان" },
@@ -165,7 +173,3 @@ export const practiceTypes: Record<PracticeType, Text> = {
   media: { en: "Media and learning", ar: "ترفيه وتعليم" },
 };
 
-export const certificateGroups: Record<Certificate["group"], Text> = {
-  training: { en: "Training and events", ar: "تدريبات وفعاليات" },
-  course: { en: "Courses", ar: "دورات" },
-};

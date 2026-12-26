@@ -7,13 +7,12 @@ import type { GitHubActivity as Activity } from "@/lib/github";
 import { CountUp, ScrollToEnd } from "./count-up";
 import { Icon, type IconName } from "./icons";
 
-/** Live GitHub activity: totals, the contribution calendar in the site's colours, languages and chosen repositories. */
+/** Live GitHub activity: totals, the contribution calendar in the site's colours, and languages. */
 export function GitHubActivity({ data, lang }: { data: Activity; lang: Lang }) {
   const text = ui.github;
   const locale = lang === "ar" ? "ar-EG-u-nu-latn" : "en-GB";
   const month = new Intl.DateTimeFormat(locale, { month: "short" });
   const dayLabel = new Intl.DateTimeFormat(locale, { day: "numeric", month: "long", year: "numeric" });
-  const updated = new Intl.DateTimeFormat(locale, { day: "numeric", month: "long", year: "numeric" });
   const stats: { icon: IconName; value: number; label: string }[] = [
     { icon: "activity", value: data.total, label: text.contributions[lang] },
     { icon: "calendar", value: data.activeDays, label: text.activeDays[lang] },
@@ -79,25 +78,6 @@ export function GitHubActivity({ data, lang }: { data: Activity; lang: Lang }) {
         </div>
       )}
 
-      {data.featured.length > 0 && (
-        <>
-          <h3 className="sub-head gh-repos-title" data-reveal>{text.featured[lang]}</h3>
-          <ul className="repos">
-            {data.featured.map((repo, index) => (
-              <li key={repo.name} dir="ltr" data-reveal style={{ "--i": index % 3 } as CSSProperties}>
-                <p className="repo-top"><Icon name="folder" /><a href={repo.url} target="_blank" rel="noreferrer">{repo.name}</a></p>
-                <p lang="en" className="repo-about">{repo.description || "—"}</p>
-                <p className="repo-meta">
-                  {repo.language && <span><span className="gh-swatch" style={{ background: languageColors[repo.language] ?? "var(--accent)" }} />{repo.language}</span>}
-                  <span><Icon name="star" />{repo.stars}</span>
-                  <span dir="auto">{updated.format(new Date(repo.updated))}</span>
-                </p>
-                {repo.homepage && <a className="repo-live" href={repo.homepage} target="_blank" rel="noreferrer" aria-label={`${ui.live[lang]}: ${repo.name}`}><Icon name="external" /></a>}
-              </li>
-            ))}
-          </ul>
-        </>
-      )}
     </div>
   );
 }

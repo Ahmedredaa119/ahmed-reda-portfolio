@@ -1,7 +1,5 @@
-import { featuredRepos } from "@/content/github";
 import { profile } from "@/content/profile";
 
-export type Repo = { name: string; url: string; description: string; language: string | null; updated: string; stars: number; homepage: string | null };
 export type Day = { date: string; count: number; level: number };
 export type GitHubActivity = {
   total: number;
@@ -10,12 +8,10 @@ export type GitHubActivity = {
   longestStreak: number;
   bestDay: Day | null;
   repoCount: number;
-  stars: number;
   languages: { name: string; count: number }[];
-  featured: Repo[];
 };
 
-type ApiRepo = { name: string; html_url: string; description: string | null; language: string | null; pushed_at: string; fork: boolean; stargazers_count: number; homepage: string | null };
+type ApiRepo = { language: string | null; fork: boolean };
 
 /** Refresh GitHub data at most every six hours. */
 const refresh = { next: { revalidate: 21600 } };
@@ -46,7 +42,7 @@ async function getRepos(): Promise<ApiRepo[]> {
   return response.json();
 }
 
-/** Contribution calendar, totals and featured repositories. Returns null when GitHub can't be reached, and the section hides. */
+/** Contribution calendar, totals and languages. Returns null when GitHub can't be reached, and the section hides. */
 export async function getGitHubActivity(): Promise<GitHubActivity | null> {
   try {
     const [{ total, weeks }, repos] = await Promise.all([getCalendar(), getRepos().catch(() => [] as ApiRepo[])]);
@@ -61,18 +57,12 @@ export async function getGitHubActivity(): Promise<GitHubActivity | null> {
     const own = repos.filter((repo) => !repo.fork);
     const tally = new Map<string, number>();
     for (const repo of own) if (repo.language) tally.set(repo.language, (tally.get(repo.language) ?? 0) + 1);
-    const featured = featuredRepos
-      .map((name) => own.find((repo) => repo.name === name))
-      .filter((repo): repo is ApiRepo => Boolean(repo))
-      .map((repo) => ({ name: repo.name, url: repo.html_url, description: repo.description ?? "", language: repo.language, updated: repo.pushed_at, stars: repo.stargazers_count, homepage: repo.homepage || null }));
     return {
       total, weeks,
       activeDays: days.filter((day) => day.count > 0).length,
       longestStreak, bestDay,
       repoCount: own.length,
-      stars: own.reduce((sum, repo) => sum + repo.stargazers_count, 0),
       languages: [...tally].map(([name, count]) => ({ name, count })).sort((a, b) => b.count - a.count),
-      featured,
     };
   } catch (error) {
     console.warn("Could not load GitHub activity:", error);

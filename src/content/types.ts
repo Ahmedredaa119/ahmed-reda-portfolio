@@ -61,7 +61,6 @@ export type Certificate = {
   issuer: Text;
   date: Text;
   detail?: Text;
-  group: "training" | "course";
   width: number;
   height: number;
 };

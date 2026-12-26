@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Alexandria } from "next/font/google";
 import { notFound } from "next/navigation";
+import { Backdrop } from "@/components/backdrop";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { PathMemory } from "@/components/back-button";
@@ -46,6 +47,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body>
+        <Backdrop />
         <a className="skip" href="#main">{ui.skip[lang]}</a>
         <Header lang={lang} />
         <main id="main" tabIndex={-1}>{children}</main>

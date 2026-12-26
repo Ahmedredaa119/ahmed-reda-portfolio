@@ -6,6 +6,7 @@ import { useRef } from "react";
 import { profile } from "@/content/profile";
 import type { Lang } from "@/content/types";
 import { ui } from "@/content/ui";
+import { LogoMark } from "./logo";
 import { ThemeToggle } from "./theme-toggle";
 
 export function Header({ lang }: { lang: Lang }) {
@@ -30,7 +31,7 @@ export function Header({ lang }: { lang: Lang }) {
   return (
     <header className="header">
       <div className="wrap header-row">
-        <Link className="brand" href={`/${lang}`}>{profile.name[lang]}</Link>
+        <Link className="brand" href={`/${lang}`} aria-label={profile.name[lang]}><LogoMark /><span className="brand-name">{profile.name[lang]}</span></Link>
         <nav className="nav-wide" aria-label={ui.navLabel[lang]}><ul>{items}</ul></nav>
         <div className="header-tools">
           {/* A full page load on purpose: <html> changes language and direction, and the saved theme is applied again. */}

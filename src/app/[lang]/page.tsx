@@ -6,14 +6,14 @@ import { GitHubActivity } from "@/components/github-activity";
 import { Icon } from "@/components/icons";
 import { PracticeGrid } from "@/components/practice-grid";
 import { Stage } from "@/components/stage";
+import { PhoneMore } from "@/components/phone-more";
+import { Swipe } from "@/components/swipe";
+import { CertificateGallery } from "@/components/certificate-gallery";
 import { WorkShowcase } from "@/components/work-showcase";
-import { Zoom } from "@/components/zoom";
-import { certificates } from "@/content/certificates";
 import { profile } from "@/content/profile";
 import { skills } from "@/content/skills";
 import { education, experience } from "@/content/timeline";
-import type { Certificate } from "@/content/types";
-import { certificateGroups, ui } from "@/content/ui";
+import { ui } from "@/content/ui";
 import { work } from "@/content/work";
 import { getGitHubActivity } from "@/lib/github";
 import { isLang, siteUrl } from "@/lib/site";
@@ -80,7 +80,9 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
           <div className="about">
             <div className="about-text" data-reveal>
               <p className="kicker">{ui.aboutKicker[lang]}</p>
-              {profile.about.map((paragraph) => <p key={paragraph.en}>{paragraph[lang]}</p>)}
+              <PhoneMore more={ui.readMore[lang]} less={ui.showLess[lang]} className="about-more">
+                {profile.about.map((paragraph, index) => <p key={paragraph.en} data-extra={index > 0 || undefined}>{paragraph[lang]}</p>)}
+              </PhoneMore>
               <dl className="facts">
                 <div><dt><Icon name="pin" />{ui.location[lang]}</dt><dd>{profile.location[lang]}</dd></div>
                 <div><dt><Icon name="code" />{ui.startedCoding[lang]}</dt><dd>2025</dd></div>
@@ -115,7 +117,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
             <h3>{ui.skillsTitle[lang]}</h3>
             <p>{ui.skillsIntro[lang]}</p>
           </div>
-          <ul className="skills">
+          <Swipe lang={lang} label={ui.skillsTitle[lang]} className="skills">
             {skills.map((group, index) => (
               <li key={group.title.en} className={`skill tone-${group.tone}`} data-reveal style={step(index)}>
                 <div className="skill-top">
@@ -127,7 +129,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
                 <p className="skill-proof"><Icon name="check" /><span>{group.proof[lang]}</span></p>
               </li>
             ))}
-          </ul>
+          </Swipe>
         </div>
       </section>
 
@@ -137,9 +139,10 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
             <h2>{ui.experienceTitle[lang]}</h2>
             <span className="rule" aria-hidden="true" />
           </div>
+          <PhoneMore more={ui.allExperience[lang]} less={ui.showLess[lang]}>
           <ol className="timeline">
             {experience.map((entry, index) => (
-              <li key={entry.title.en} className="stop" data-reveal data-current={entry.current || undefined}>
+              <li key={entry.title.en} className="stop" data-reveal data-current={entry.current || undefined} data-extra={index > 1 || undefined}>
                 <span className="stop-dot" aria-hidden="true" />
                 <article className="stop-card">
                   {entry.current && <span className="stop-now"><span className="dot" />{ui.now[lang]}</span>}
@@ -153,9 +156,10 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
               </li>
             ))}
           </ol>
+          </PhoneMore>
 
           <h3 className="sub-head" data-reveal>{ui.educationTitle[lang]}</h3>
-          <ul className="education">
+          <Swipe lang={lang} label={ui.educationTitle[lang]} className="education">
             {education.map((entry, index) => (
               <li key={entry.detail.en} className="edu" data-icon={entry.icon} data-reveal style={step(index % 3)}>
                 <Icon name={entry.icon} className="edu-icon" />
@@ -164,7 +168,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
                 <p className="where"><Icon name="pin" />{entry.place[lang]}</p>
               </li>
             ))}
-          </ul>
+          </Swipe>
         </div>
       </section>
 
@@ -209,22 +213,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
             <h2>{ui.certificatesTitle[lang]}</h2>
             <span className="rule" aria-hidden="true" />
           </div>
-          {(["training", "course"] satisfies Certificate["group"][]).map((group) => (
-            <div key={group} className="cert-group">
-              <h3 className="sub-head">{certificateGroups[group][lang]}</h3>
-              <ul className="certs">
-                {certificates.filter((item) => item.group === group).map((item, index) => (
-                  <li key={item.id} data-reveal style={step(index % 5)}>
-                    <Zoom lang={lang} sizes="(max-width: 700px) 46vw, 260px" pdf={`/certificates/${item.id}.pdf`} caption={`${item.title[lang]}, ${item.issuer[lang]}`}
-                      label={`${ui.openCertificate[lang]}: ${item.title[lang]}`}
-                      picture={{ src: `/certificates/${item.id}.webp`, width: item.width, height: item.height, alt: item.title }} />
-                    <h4>{item.title[lang]}</h4>
-                    <p>{item.issuer[lang]}</p>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+          <CertificateGallery lang={lang} />
         </div>
       </section>
 

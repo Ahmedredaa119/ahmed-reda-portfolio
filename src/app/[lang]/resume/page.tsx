@@ -9,7 +9,7 @@ import { certificates } from "@/content/certificates";
 import { profile } from "@/content/profile";
 import { skills } from "@/content/skills";
 import { education, experience } from "@/content/timeline";
-import { certificateGroups, ui } from "@/content/ui";
+import { ui } from "@/content/ui";
 import { work } from "@/content/work";
 import { alternates, isLang } from "@/lib/site";
 
@@ -144,19 +144,14 @@ export default async function ResumePage({ params }: PageProps<"/[lang]/resume">
 
           <section className="resume-card" data-reveal>
             <h2><Icon name="event" />{ui.certificatesTitle[lang]}</h2>
-            {(["training", "course"] as const).map((group) => (
-              <div key={group} className="resume-certs">
-                <h3>{certificateGroups[group][lang]}</h3>
-                <ul>
-                  {certificates.filter((item) => item.group === group).map((item) => (
-                    <li key={item.id}>
-                      <Icon name="check" />
-                      <span><strong>{item.title[lang]}</strong><span>{item.issuer[lang]}</span></span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+            <ul className="resume-certs">
+              {certificates.map((item) => (
+                <li key={item.id}>
+                  <Icon name="check" />
+                  <span><strong>{item.title[lang]}</strong><span>{item.issuer[lang]}</span></span>
+                </li>
+              ))}
+            </ul>
           </section>
         </aside>
       </div>

@@ -1,14 +1,4 @@
-/** Repositories shown under the GitHub activity, in this order. Names must match GitHub exactly. */
-export const featuredRepos = [
-  "beyond-the-silence",
-  "portfolio-react-",
-  "library-management-system-task2",
-  "Green-Portfolio",
-  "portfolio-front",
-  "Learn-programming",
-];
-
-/** Colours GitHub uses for each language, for the language bar and repo cards. */
+/** Colours GitHub uses for each language, for the language bar. */
 export const languageColors: Record<string, string> = {
   JavaScript: "#f1e05a",
   TypeScript: "#3178c6",
