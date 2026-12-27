@@ -94,6 +94,8 @@ export const work: CaseStudy[] = [
     role: { en: "UX research and UI design", ar: "بحث UX وتصميم UI" },
     tools: ["Figma", "User research", "Prototyping", "HTML and CSS"],
     links: [
+      { label: { en: "Try the app", ar: "جرّب التطبيق" }, href: "/pharox" },
+      { label: { en: "Case study on Behance", ar: "دراسة الحالة على Behance" }, href: "https://www.behance.net/gallery/260515155/PHAROX-car-spare-parts-app-UXUI-case-study" },
       { label: { en: "Open in Figma", ar: "افتح في Figma" }, href: "https://www.figma.com/design/Iws0ERpq9hdrbDBLc9tDAN/Untitled" },
     ],
     panel: "#17479E",
@@ -152,8 +154,8 @@ export const work: CaseStudy[] = [
       ] },
     ],
     outcome: {
-      en: "A finished design with a style guide and 17 screens for drivers and shops. It is a concept: the app has not been built or tested with real shops yet.",
-      ar: "تصميم مكتمل بدليل تصميم و17 شاشة للسائقين والمحلات. المشروع لا يزال تصورًا: لم يُبنَ التطبيق ولم يُختبر مع محلات حقيقية بعد.",
+      en: "A style guide, 17 screens, and a clickable prototype you can try on a phone or computer, built with AI assistance. A driver can order a part or ask the shops for one, and a shop can answer. It is still a concept with sample data, and has not been tested with real shops yet.",
+      ar: "دليل تصميم و17 شاشة ونموذج تفاعلي يمكنك تجربته على الهاتف أو الكمبيوتر، بُني بمساعدة الذكاء الاصطناعي. يستطيع السائق طلب قطعة أو سؤال المحلات عنها، ويستطيع المحل الرد عليه. لا يزال المشروع تصورًا ببيانات تجريبية، ولم يُختبر مع محلات حقيقية بعد.",
     },
   },
   {

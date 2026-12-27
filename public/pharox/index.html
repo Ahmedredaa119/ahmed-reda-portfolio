@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>PHAROX prototype: find a car part, compare shops, order it</title>
+<meta name="description" content="A clickable prototype of PHAROX, a car spare parts app concept by Ahmed Reda. Scan a part, compare shops and place a sample order.">
+<meta name="theme-color" content="#071226">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="PHAROX">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta property="og:title" content="Try PHAROX, a car spare parts app concept">
+<meta property="og:description" content="Scan a part, compare shops and place a sample order. A clickable prototype by Ahmed Reda.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ahmed-reda-portfolio-zeta.vercel.app/pharox">
+<meta property="og:image" content="https://ahmed-reda-portfolio-zeta.vercel.app/pharox/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='%233D8BFF' stroke-width='3' stroke-linejoin='round'%3E%3Cpath d='M24 3 39 9l4 31-9 5V27H14v18l-9-5L9 9z'/%3E%3Cpath d='M12 15h24M11 20h26'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="proto.css">
+</head>
+<body>
+<main class="stage">
+  <section class="about" aria-label="About this prototype">
+    <h1>Try PHAROX</h1>
+    <p class="lead">A car spare parts app concept for drivers in Egypt. Tap through it like a real app, or start with one of these.</p>
+    <ol class="tasks">
+      <li><button data-task="scan"><b>Scan a part and order it</b><span>You have the old brake disc in your hand but not its name.</span></button></li>
+      <li><button data-task="compare"><b>Find the cheapest brake pads</b><span>Compare eight shops, then sort by price.</span></button></li>
+      <li><button data-task="request"><b>Ask the shops, then answer as one</b><span>Send a request as a driver, then switch to the shop side and reply.</span></button></li>
+    </ol>
+    <p class="note">Shops, prices and orders are sample data. The scan always recognises the same photo, and nothing you type leaves this page.</p>
+    <p class="links"><a href="https://www.behance.net/gallery/260515155/PHAROX-car-spare-parts-app-UXUI-case-study" target="_blank" rel="noopener">Read the case study</a><a href="https://ahmed-reda-portfolio-zeta.vercel.app/en" target="_blank" rel="noopener">Ahmed Reda's portfolio</a><button data-task="restart">Start over</button></p>
+  </section>
+  <div class="phone"><div class="screen" id="app"></div></div>
+</main>
+<noscript>This prototype needs JavaScript.</noscript>
+<script src="icons.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

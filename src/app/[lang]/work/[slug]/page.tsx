@@ -52,7 +52,7 @@ export default async function CasePage({ params }: PageProps<"/[lang]/work/[slug
         <p className="actions">
           {item.links.map((link, index) => (
             <a key={link.href} className={index ? "button quiet" : "button"} href={link.href} target="_blank" rel="noreferrer">
-              {link.label[lang]} <Icon name={index ? "code" : "external"} />
+              {link.label[lang]} <Icon name={link.href.includes("github.com") ? "code" : "external"} />
             </a>
           ))}
         </p>

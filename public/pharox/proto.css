@@ -1,0 +1,126 @@
+/* Turns the static PHAROX screens into a working app: real controls, scrolling, sheets, and the desktop stage. */
+button, input, textarea { font: inherit; color: inherit; }
+button { background: none; border: 0; cursor: pointer; text-align: start; }
+a { color: inherit; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+#app :focus-visible { outline-color: #9CC3FF; }
+h1:focus, h2:focus { outline: none; }
+
+/* Stage */
+.stage { min-height: 100dvh; display: grid; grid-template-columns: minmax(0, 400px) auto; justify-content: center; align-items: center; gap: 96px; padding: 24px 48px; }
+.about h1 { font-size: 44px; line-height: 1.1; letter-spacing: -.02em; }
+.about .lead { margin-top: 12px; font-size: 18px; line-height: 1.6; color: #3E5272; }
+.tasks { list-style: none; margin: 28px 0; display: grid; gap: 4px; border-top: 1px solid #B9C4D6; }
+.tasks li { border-bottom: 1px solid #B9C4D6; }
+.tasks button { width: 100%; padding: 16px 36px 16px 0; display: grid; gap: 2px; position: relative; }
+.tasks b { font-size: 17px; font-weight: 600; }
+.tasks span { font-size: 15px; line-height: 1.5; color: #3E5272; }
+.tasks button:hover b { color: #1D5CC4; }
+.tasks .done::after { content: "Done"; position: absolute; right: 0; top: 18px; font-size: 13px; font-weight: 600; color: #0B6B43; }
+.tasks .done { padding-right: 56px; }
+.note { font-size: 14px; line-height: 1.6; color: #3E5272; }
+.links { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 15px; font-weight: 600; }
+.links a, .links button { color: #1D5CC4; text-decoration: underline; text-underline-offset: 4px; padding: 6px 0; font-weight: 600; }
+.phone { padding: 12px; border-radius: 52px; background: #0A0F1A; box-shadow: 0 40px 80px -30px rgba(7,18,38,.6); }
+.screen { height: min(844px, calc(100dvh - 72px)); box-shadow: none; isolation: isolate; }
+
+/* App controls */
+.body { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
+.body::-webkit-scrollbar, .hscroll::-webkit-scrollbar, .chips::-webkit-scrollbar { display: none; }
+.body > * { flex-shrink: 0; }
+.body > .spacer { flex: 1 0 0; }
+.hscroll, .chips { overflow-x: auto; scrollbar-width: none; }
+.hscroll { padding-right: 20px; }
+.btn { text-align: center; }
+.btn.primary, .chip.on { background: var(--blue-dark); }
+.chip.on { border-color: var(--blue-dark); }
+.btn:active, .card:active:is(button) { transform: scale(.985); }
+.btn[disabled] { opacity: .45; cursor: not-allowed; }
+button.card, button.li, button.offer { width: 100%; }
+button.card.shop-card { width: 240px; }
+.seg > button { flex: 1; height: 40px; border-radius: 9px; font-size: var(--fs-14); font-weight: 500; color: var(--text-2); display: flex; gap: 6px; align-items: center; justify-content: center; }
+.seg > button.on { background: var(--navy-950); color: var(--text); font-weight: 600; }
+.input input, .input textarea { flex: 1; min-width: 0; width: 100%; height: 100%; background: none; border: 0; outline: none; resize: none; }
+.input:focus-within { border-color: var(--blue); box-shadow: 0 0 0 4px var(--blue-soft); }
+.input ::placeholder, .search { color: var(--text-2); opacity: 1; }
+.input input[readonly] { color: var(--text-2); }
+.search { width: 100%; padding: 0; }
+.search > button:first-child { flex: 1; height: 100%; display: flex; align-items: center; gap: 12px; padding-left: 16px; }
+.search .cam { margin: 0 6px 0 0; }
+.link { padding: 10px 0; margin: -10px 0; }
+.cat { width: 100%; }
+.tab { height: 48px; }
+.qty button { width: 32px; height: 36px; display: grid; place-items: center; color: var(--text-2); }
+.toggle[aria-checked="false"] { background: var(--line); }
+.toggle[aria-checked="false"]::after { right: auto; left: 3px; }
+.check[aria-checked="false"] { background: none; border: 2px solid var(--line); }
+.check[aria-checked="false"] svg { display: none; }
+.offer.pick { box-shadow: 0 0 0 2px var(--blue); }
+.offer .ladder b { transition: width .3s; }
+.fits.no { color: var(--amber); background: rgba(245,165,36,.14); }
+.tag-best { font-size: 12px; font-weight: 600; color: var(--gold); }
+.otp { position: relative; }
+.otp input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; font-size: 16px; cursor: text; }
+.otp:focus-within .active { border-color: #9CC3FF; }
+.empty { margin: auto 0; padding: 24px 12px; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+.empty .tile { color: var(--blue); }
+.dash { border-style: dashed; justify-content: center; color: var(--text-2); }
+.err { color: var(--red); font-size: 13px; }
+.shutter { padding: 0; }
+.shutter:active::after { transform: scale(.9); }
+.scanline { position: absolute; left: 8px; right: 8px; top: 8px; height: 3px; border-radius: 2px; background: var(--gold); box-shadow: 0 0 24px 6px rgba(226,179,90,.5); }
+
+/* Sheet and toast */
+.veil { position: absolute; inset: 0; z-index: 5; background: rgba(4,10,22,.66); display: flex; align-items: flex-end; }
+.veil .sheet { width: 100%; max-height: 82%; overflow-y: auto; padding-bottom: 30px; display: flex; flex-direction: column; gap: 16px; }
+.toast { position: absolute; z-index: 6; left: 20px; right: 20px; bottom: 100px; padding: 14px 16px; border-radius: var(--r-control); background: var(--text); color: var(--navy-950); font-size: 14px; font-weight: 500; line-height: 1.45; box-shadow: 0 16px 40px -12px #000; pointer-events: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .scanline { animation: scan 1.1s ease-in-out infinite alternate; }
+  @keyframes scan { to { top: calc(100% - 11px); } }
+  .veil .sheet { animation: up .24s cubic-bezier(.2,.8,.2,1); }
+  @keyframes up { from { transform: translateY(40%); } }
+}
+
+/* Laptop: tighten. Tablet and phone: the app fills the window. */
+@media (max-width: 1080px) { .stage { gap: 48px; padding: 24px; } }
+@media (max-width: 860px), (max-height: 560px) {
+  html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
+  body { background: var(--navy-950); position: fixed; inset: 0; }
+  .stage { display: block; padding: 0; min-height: 0; }
+  .about { display: none; }
+  .phone { padding: 0; border-radius: 0; background: none; box-shadow: none; }
+  /* --app is the visible height, set from visualViewport so the iPhone keyboard never hides a field */
+  .screen { width: 100%; max-width: 520px; margin: 0 auto; height: 100vh; height: 100dvh; height: var(--app, 100dvh); border-radius: 0; }
+  .status { height: max(12px, env(safe-area-inset-top)); visibility: hidden; }
+  .tabbar { height: calc(62px + max(8px, env(safe-area-inset-bottom))); padding-bottom: max(8px, env(safe-area-inset-bottom)); }
+  .tabbar ~ .toast, .toast { bottom: calc(84px + env(safe-area-inset-bottom)); }
+  .sheet, .veil .sheet { padding-bottom: max(20px, calc(env(safe-area-inset-bottom) + 8px)) !important; }
+  .body:last-child { padding-bottom: max(24px, calc(env(safe-area-inset-bottom) + 12px)); }
+  .typing .tabbar { display: none; }
+}
+/* Small phones, 360px and under */
+@media (max-width: 360px) {
+  .body { padding-left: 16px; padding-right: 16px; }
+  .seg > button { font-size: 13px; padding: 0 4px; }
+  .otp { gap: 6px; }
+  .otp span { width: 42px; height: 52px; }
+  .stepper { gap: 6px; }
+  .stepper .s { font-size: 13px; gap: 6px; }
+}
+/* Touch: no grey flash, no double-tap zoom, no text selection on controls */
+button, a { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+button { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+input, textarea { -webkit-appearance: none; appearance: none; border-radius: 0; font-size: 16px; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+.frame-box { pointer-events: none; }
+.logo svg { width: var(--s); height: var(--s); }
+button.stat { width: 100%; }
+/* Bigger touch area for small switches */
+button.check, .toggle { position: relative; }
+button.check::before, .toggle::before { content: ""; position: absolute; inset: -11px; }
+/* Small text reads better on the dark cards */
+:root { --text-3: #8FA3C4; }
+.tag-links { display: flex; flex-direction: column; gap: 12px; }
+a.btn { text-decoration: none; }
