@@ -34,11 +34,12 @@ export const work: CaseStudy[] = [
     tools: ["React", "Three.js", "Vite", "CSS"],
     links: [
       { label: { en: "Open the live site", ar: "افتح الموقع" }, href: "https://beyond-the-silence.vercel.app/" },
+      { label: { en: "Case study on Behance", ar: "دراسة الحالة على Behance" }, href: "https://www.behance.net/gallery/260559881/Beyond-the-Silence-3D-space-museum-UXUI-case-study" },
       { label: { en: "View the code", ar: "شاهد الكود" }, href: "https://github.com/Ahmedredaa119/beyond-the-silence" },
     ],
     panel: "#04122E",
     coverLayout: "wide",
-    cover: [nasa("d-hero", "Home screen of Beyond the Silence with an astronaut, a probe and the site title", "الشاشة الرئيسية لموقع Beyond the Silence وفيها رائد فضاء ومسبار وعنوان الموقع")],
+    cover: [nasa("d-home", "Home screen of Beyond the Silence with an astronaut, a probe and the site title", "الشاشة الرئيسية لموقع Beyond the Silence وفيها رائد فضاء ومسبار وعنوان الموقع")],
     problem: {
       en: "NASA's spacecraft have remarkable stories, but most of them are told in long articles written for adults. A child who wants to know where Voyager is now has to read a page of text to find out.",
       ar: "لمركبات NASA قصص مدهشة، لكن أغلبها مكتوب في مقالات طويلة للكبار. والطفل الذي يريد أن يعرف أين Voyager الآن عليه أن يقرأ صفحة كاملة ليصل إلى الإجابة.",
@@ -53,7 +54,7 @@ export const work: CaseStudy[] = [
       { title: { en: "Give the story four ways in", ar: "أربعة مداخل للقصة" },
         body: { en: "Explore the missions, inspect models in the 3D museum, follow a timeline from 1958 to today, or collect space facts.", ar: "استكشاف المهمات، أو فحص النماذج في المتحف ثلاثي الأبعاد، أو تتبّع خط زمني من 1958 إلى اليوم، أو جمع حقائق عن الفضاء." } },
       { title: { en: "Build the models in code", ar: "بناء النماذج بالكود" },
-        body: { en: "Nine spacecraft are drawn with Three.js geometry. Each part can be selected and explained.", ar: "تسع مركبات مرسومة بأشكال Three.js، ويمكن اختيار كل جزء وقراءة شرحه." } },
+        body: { en: "Eight models drawn with Three.js geometry cover nine spacecraft, because the two Voyagers are twins. Tap a glowing part to read what it does.", ar: "ثمانية نماذج مرسومة بأشكال Three.js تمثّل تسع مركبات، لأن مركبتي Voyager متطابقتان. المس أي جزء مضيء لتقرأ وظيفته." } },
       { title: { en: "End with a reward", ar: "نهاية بمكافأة" },
         body: { en: "A ten-question quiz closes the visit and gives the child a Space Explorer badge.", ar: "اختبار من عشرة أسئلة يختم الزيارة ويمنح الطفل شارة مستكشف الفضاء." } },
     ],
@@ -62,6 +63,8 @@ export const work: CaseStudy[] = [
         solution: { en: "The site ships no model files at all. Every spacecraft is generated in the browser from code.", ar: "لا يحمّل الموقع أي ملفات نماذج، فكل مركبة تُنشأ داخل المتصفح من الكود." } },
       { problem: { en: "Several 3D scenes on one long page would keep the device working all the time.", ar: "وجود عدة مشاهد ثلاثية الأبعاد في صفحة طويلة يُبقي الجهاز مشغولًا طوال الوقت." },
         solution: { en: "Each scene stops rendering when it leaves the screen or the tab is hidden, and phones render at a lower pixel ratio.", ar: "يتوقف كل مشهد عن الرسم عند خروجه من الشاشة أو إخفاء التبويب، وتعمل الهواتف بدقة رسم أقل." } },
+      { problem: { en: "On a phone, swiping up on a 3D model did nothing, so the page felt stuck.", ar: "على الهاتف، كان السحب لأعلى فوق النموذج لا يفعل شيئًا، فتبدو الصفحة عالقة." },
+        solution: { en: "A vertical swipe now scrolls the page, and a sideways drag turns the model.", ar: "أصبح السحب الرأسي يحرّك الصفحة، والسحب الأفقي يدير النموذج." } },
     ],
     gallery: [
       { title: { en: "On a laptop", ar: "على اللابتوب" }, layout: "wide", pictures: [
@@ -71,7 +74,7 @@ export const work: CaseStudy[] = [
         nasa("d-quiz", "Quiz question about the farthest human-made object", "سؤال في الاختبار عن أبعد جسم صنعه الإنسان"),
       ] },
       { title: { en: "On a phone", ar: "على الهاتف" }, layout: "phones", pictures: [
-        nasa("m-hero", "Home screen on a phone", "الشاشة الرئيسية على الهاتف", true),
+        nasa("m-home", "Home screen on a phone", "الشاشة الرئيسية على الهاتف", true),
         nasa("m-explore", "Space Shuttle on a phone", "مكوك الفضاء على الهاتف", true),
         nasa("m-museum", "Voyager 1 in the museum on a phone", "Voyager 1 في المتحف على الهاتف", true),
       ] },
